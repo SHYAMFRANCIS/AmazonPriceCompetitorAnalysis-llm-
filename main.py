@@ -1,4 +1,5 @@
 import streamlit as st
+from src.services import run_analysis
 
 def reader_header():
     st.title("Amazon Competitor Analysis")
@@ -10,33 +11,32 @@ def reader_input():
     domain = st.selectbox(
         "Domain",
         [
-            "com",
-            "co.uk",
-            "de",
-            "fr",
-            "it",
-            "es",
-            "ca",
-            "in",
-            "com.mx",
-            "br",
-            "com.au"
+            "com", "co.uk", "de", "fr", "it", "es",
+            "ca", "in", "com.mx", "br", "com.au",
         ]
     )
     return asin.strip(), geo.strip(), domain
+
+def display_results(results: dict):
+    st.subheader("Product Analysis")
+    st.markdown(results["product_analysis"])
+
+    st.subheader("Competitor Insights")
+    st.markdown(results["competitor_insights"])
 
 def main():
     st.set_page_config(
         page_title="Amazon Competitor Analysis",
         page_icon="🛡️",
-        layout="centered"
+        layout="centered",
     )
     reader_header()
     asin, geo, domain = reader_input()
 
-    # Optional: Display inputs for testing
-    if asin:
-        st.success(f"ASIN: {asin}, GEO: {geo}, DOMAIN: {domain}")
+    if st.button("Analyze", type="primary", disabled=not asin):
+        with st.spinner("Running analysis via local Ollama..."):
+            results = run_analysis(asin, domain, geo)
+        display_results(results)
 
 if __name__ == "__main__":
     main()
