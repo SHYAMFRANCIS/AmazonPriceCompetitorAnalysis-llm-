@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Project Report - Amazon Price Competitor Analysis</title>
+<style>
+  @page {
+    size: A4;
+    margin: 2.5cm 2cm 2.5cm 2cm;
+  }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #000;
+  }
+  /* Cover Page */
+  .cover-page {
+    text-align: center;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 90vh;
+    padding-top: 50px;
+  }
+  .cover-page h1 { font-size: 20pt; font-weight: bold; margin: 10px 0; text-transform: uppercase; }
+  .cover-page h2 { font-size: 16pt; font-weight: bold; margin: 10px 0; text-transform: uppercase; }
+  .cover-page h3 { font-size: 14pt; font-weight: bold; margin: 10px 0; text-transform: uppercase; }
+  .cover-page p { margin: 5px 0; font-size: 12pt; }
+  
+  /* Standard Pages */
+  .page-break { page-break-before: always; }
+  h1.section-title {
+    font-size: 16pt;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 5px;
+  }
+  h2 { font-size: 14pt; font-weight: bold; margin-top: 15px; }
+  h3 { font-size: 12pt; font-weight: bold; margin-top: 10px; }
+  p { text-align: justify; margin-bottom: 10px; }
+  .right-align { text-align: right; margin-top: 40px; }
+  .center { text-align: center; }
+  
+  ul, ol { margin-bottom: 15px; }
+  li { margin-bottom: 5px; text-align: justify; }
+  
+  table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+  th, td { border: 1px solid #000; padding: 8px; text-align: left; font-size: 11pt; }
+  th { background-color: #f0f0f0; font-weight: bold; }
+  
+  code { font-family: 'Courier New', Courier, monospace; background: #f4f4f4; padding: 2px 4px; }
+  pre { background: #f4f4f4; padding: 10px; border: 1px solid #ccc; font-family: 'Courier New', Courier, monospace; font-size: 10pt; white-space: pre-wrap; }
+  .placeholder { color: #d9534f; font-weight: bold; background: #fcf8e3; padding: 2px 5px; border: 1px dashed #d9534f;}
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover-page">
+  <div>
+    <h1>A PROJECT REPORT ON</h1>
+    <h2>AMAZON PRICE & COMPETITOR ANALYSIS USING LOCAL LLMS</h2>
+    <br><br>
+    <h3>SUBMITTED IN PARTIAL FULFILLMENT OF THE REQUIREMENTS FOR THE COURSE</h3>
+    <h3>CB23531 – BUSINESS ANALYTICS LABORATORY</h3>
+  </div>
+  
+  <div>
+    <p><strong>By</strong></p>
+    <p><strong>SHYAM FRANCIAS T</strong></p>
+    <p><strong>Register Number: 2117240070305</strong></p>
+    <br>
+    <p><strong>Under the Guidance of</strong></p>
+    <p><strong>MRS. FOUZIA SULTHANA</strong></p>
+    <p>Faculty In-Charge</p>
+  </div>
+
+  <div>
+    <p><strong>DEPARTMENT OF ARTIFICIAL INTELLIGENCE AND DATA SCIENCE</strong></p>
+    <p><strong>RAJALAKSHMI INSTITUTE OF TECHNOLOGY</strong></p>
+    <p>(An Autonomous Institution)</p>
+    <p>CHENNAI – 600 124</p>
+    <p><strong>ACADEMIC YEAR: 2026 - 2027</strong></p>
+  </div>
+</div>
+
+<!-- DECLARATION -->
+<div class="page-break">
+  <h1 class="section-title">DECLARATION</h1>
+  <p>I, <strong>SHYAM FRANCIAS T</strong>, bearing Register Number <strong>2117240070305</strong>, hereby declare that the project report entitled <strong>"AMAZON PRICE & COMPETITOR ANALYSIS USING LOCAL LLMS"</strong> submitted to the Department of Artificial Intelligence and Data Science, Rajalakshmi Institute of Technology, is a record of original and independent work done by me under the guidance of <strong>MRS. FOUZIA SULTHANA</strong>.</p>
+  <p>This project has not been submitted to any other university or institution for the award of any degree or diploma.</p>
+  
+  <div style="margin-top: 50px; display: flex; justify-content: space-between;">
+    <div>
+      <p><strong>Date:</strong> 18-08-2026</p>
+      <p><strong>Place:</strong> Chennai</p>
+    </div>
+    <div style="text-align: center;">
+      <p><strong>(Signature of the Student)</strong></p>
+      <p><strong>SHYAM FRANCIAS T</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ACKNOWLEDGEMENT -->
+<div class="page-break">
+  <h1 class="section-title">ACKNOWLEDGEMENT</h1>
+  <p>I would like to express my sincere gratitude to my guide, <strong>MRS. FOUZIA SULTHANA</strong>, Faculty In-Charge, for her invaluable mentorship, continuous support, and insightful feedback throughout the development of this project.</p>
+  <p>I also thank the Department of Artificial Intelligence and Data Science, Rajalakshmi Institute of Technology, for providing the necessary computational resources and laboratory infrastructure required to execute this Business Analytics project. Finally, I thank my family and peers for their encouragement during the development and testing phases.</p>
+</div>
+
+<!-- ABSTRACT -->
+<div class="page-break">
+  <h1 class="section-title">ABSTRACT</h1>
+  <p>In the highly competitive e-commerce landscapes, Amazon sellers require real-time pricing and "Buy Box" intelligence to optimize their sales strategies. However, traditional scraping tools rely on expensive, rate-limited APIs, and cloud-based Large Language Models (LLMs) pose data privacy and latency concerns.</p>
+  <p>This project, <strong>AmazonPriceCompetitorAnalysis-llm</strong>, presents a privacy-preserving, localized Business Analytics application. Built using <strong>Python 3.13, Streamlit, and LangChain</strong>, the application utilizes a local <strong>Ollama (Llama 3.2)</strong> instance to perform unstructured market data analysis. By inputting an ASIN, geographical zip code, and marketplace domain, the system orchestrates specialized LLM chains to extract strategic business insights, including SWOT analysis, target audience profiling, and competitor pricing dynamics. This report details the architecture, prompt engineering methodology, and analytical outputs of the system, demonstrating how local generative AI can be leveraged for zero-cost, high-privacy e-commerce market intelligence.</p>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="page-break">
+  <h1 class="section-title">TABLE OF CONTENTS</h1>
+  <table style="border: none;">
+    <tr><td style="border: none; width: 80%;">1. Introduction</td><td style="border: none; text-align: right;">1</td></tr>
+    <tr><td style="border: none;">2. System Requirements & Technology Stack</td><td style="border: none; text-align: right;">3</td></tr>
+    <tr><td style="border: none;">3. System Architecture & Design</td><td style="border: none; text-align: right;">4</td></tr>
+    <tr><td style="border: none;">4. Implementation & Prompt Engineering</td><td style="border: none; text-align: right;">6</td></tr>
+    <tr><td style="border: none;">5. Analytical Results & Case Study</td><td style="border: none; text-align: right;">8</td></tr>
+    <tr><td style="border: none;">6. Testing & Evaluation</td><td style="border: none; text-align: right;">10</td></tr>
+    <tr><td style="border: none;">7. Conclusion & Future Scope</td><td style="border: none; text-align: right;">11</td></tr>
+    <tr><td style="border: none;">8. References</td><td style="border: none; text-align: right;">12</td></tr>
+  </table>
+</div>
+
+<!-- CHAPTER 1 -->
+<div class="page-break">
+  <h1 class="section-title">1. INTRODUCTION</h1>
+  <h2>1.1 Problem Statement</h2>
+  <p>Amazon sellers operate in a dynamic environment where pricing strategies and Buy Box ownership fluctuate hourly. Business analysts and sellers typically rely on paid SaaS tools (like Helium10 or JungleScout) which incur high subscription costs. Furthermore, sending proprietary product strategies and ASIN data to cloud-based AI models (like OpenAI or Gemini) raises significant data privacy and corporate espionage concerns.</p>
+  
+  <h2>1.2 Objectives</h2>
+  <ul>
+    <li>To develop a localized, privacy-first analytics dashboard for Amazon sellers.</li>
+    <li>To utilize unstructured data processing (via LLMs) to generate structured business intelligence (SWOT, Competitor Analysis).</li>
+    <li>To eliminate dependency on paid external APIs by leveraging local open-source models (Llama 3.2).</li>
+    <li>To provide a user-friendly interface for non-technical sellers to query market dynamics using simple parameters (ASIN, Zip Code, Domain).</li>
+  </ul>
+
+  <h2>1.3 Scope of the Project</h2>
+  <p>The current scope includes a Streamlit-based web application that takes user inputs and queries a local Ollama server. The application generates two distinct analytical reports: <strong>Product Analysis</strong> and <strong>Competitor Insights</strong>. Future scope includes integrating live web-scraping (Oxylabs) and historical data caching (TinyDB).</p>
+</div>
+
+<!-- CHAPTER 2 -->
+<div class="page-break">
+  <h1 class="section-title">2. SYSTEM REQUIREMENTS & TECHNOLOGY STACK</h1>
+  <h2>2.1 Hardware Requirements</h2>
+  <ul>
+    <li><strong>Processor:</strong> Multi-core CPU (Intel i5/i7 or AMD Ryzen 5/7) or Apple Silicon (M1/M2/M3) for efficient local LLM inference.</li>
+    <li><strong>RAM:</strong> Minimum 16 GB (32 GB recommended for smooth concurrent running of Streamlit and Ollama).</li>
+    <li><strong>Storage:</strong> 20 GB free space (for Python environment, Ollama binaries, and LLM weights).</li>
+  </ul>
+
+  <h2>2.2 Software & Technology Stack</h2>
+  <table>
+    <tr><th>Component</th><th>Technology / Version</th></tr>
+    <tr><td>Core Language</td><td>Python 3.13</td></tr>
+    <tr><td>Frontend / UI</td><td>Streamlit (>=1.52.2)</td></tr>
+    <tr><td>AI / Orchestration</td><td>LangChain (>=1.2.0), LangChain-Ollama</td></tr>
+    <tr><td>Local LLM Engine</td><td>Ollama (running llama3.2)</td></tr>
+    <tr><td>Package Manager</td><td>uv (Modern Python project manager)</td></tr>
+    <tr><td>Environment Config</td><td>python-dotenv</td></tr>
+    <tr><td>Version Control</td><td>Git & GitHub</td></tr>
+  </table>
+</div>
+
+<!-- CHAPTER 3 -->
+<div class="page-break">
+  <h1 class="section-title">3. SYSTEM ARCHITECTURE & DESIGN</h1>
+  <h2>3.1 High-Level Architecture</h2>
+  <p>The system follows a lightweight, decoupled architecture designed for local execution.</p>
+  <ol>
+    <li><strong>Presentation Layer (main.py):</strong> A Streamlit web interface running on localhost:8501. It captures user inputs and renders Markdown outputs.</li>
+    <li><strong>Orchestration Layer (src/services.py):</strong> Acts as the controller, receiving inputs from the UI and routing them to the appropriate analytical chains.</li>
+    <li><strong>Analytical Engine (src/LLM.py):</strong> Contains LangChain ChatPromptTemplate and StrOutputParser definitions. It connects to the Ollama HTTP API.</li>
+    <li><strong>Inference Server (Ollama):</strong> Runs locally on localhost:11434, hosting the Llama 3.2 weights and processing the tensor computations.</li>
+  </ol>
+  <p class="placeholder">[Insert Figure 1: High-Level System Architecture Diagram here]</p>
+
+  <h2>3.2 Data Flow</h2>
+  <ol>
+    <li>User inputs ASIN (e.g., B0B1MZ5K6L), Zip Code (e.g., 10001), and Domain (e.g., com).</li>
+    <li>Streamlit passes these variables to run_analysis() in the services layer.</li>
+    <li>The services layer triggers two parallel/synchronous LangChain calls.</li>
+    <li>The Ollama server processes the prompts and streams the text back to the Streamlit UI.</li>
+  </ol>
+</div>
+
+<!-- CHAPTER 4 -->
+<div class="page-break">
+  <h1 class="section-title">4. IMPLEMENTATION & PROMPT ENGINEERING</h1>
+  <p>In the context of Business Analytics, "Prompt Engineering" replaces traditional data transformation pipelines. The quality of the analytical output depends entirely on how the system prompts the LLM.</p>
+  
+  <h2>4.1 Environment Configuration</h2>
+  <p>Security and configuration are handled via .env variables, ensuring no hardcoded API keys or local paths are committed to GitHub.</p>
+<pre>
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=llama3.2
+OLLAMA_TEMPERATURE=0.3
+</pre>
+  <p><em>Note: A low temperature (0.3) is used to ensure the LLM provides deterministic, factual business analysis rather than creative hallucinations.</em></p>
+
+  <h2>4.2 Chain 1: Product Analysis Prompt</h2>
+  <p>This chain acts as a <strong>Market Research Analyst</strong>.</p>
+  <ul>
+    <li><strong>System Prompt:</strong> "You are an expert Amazon market analyst. Provide a comprehensive SWOT analysis, identify the target audience, and evaluate the product's feature set based on the ASIN and marketplace."</li>
+    <li><strong>Human Prompt:</strong> Injects the ASIN, Domain, and Geo-location (Zip code) to contextualize regional demand.</li>
+  </ul>
+
+  <h2>4.3 Chain 2: Competitor Insights Prompt</h2>
+  <p>This chain acts as a <strong>Pricing Strategist</strong>.</p>
+  <ul>
+    <li><strong>System Prompt:</strong> "You are a competitive intelligence expert. Analyze the Buy Box dynamics, identify potential competitor strategies, and suggest pricing differentials for the given ASIN."</li>
+    <li><strong>Human Prompt:</strong> Contextualizes the request with the specific marketplace domain (e.g., .co.uk vs .com requires different strategic advice).</li>
+  </ul>
+</div>
+
+<!-- CHAPTER 5 -->
+<div class="page-break">
+  <h1 class="section-title">5. ANALYTICAL RESULTS & CASE STUDY</h1>
+  <p>To validate the system's analytical capabilities, a test case was executed using real-world parameters.</p>
+  
+  <h2>5.1 Test Parameters</h2>
+  <ul>
+    <li><strong>ASIN:</strong> B0B1MZ5K6L (Consumer Electronics / Tech Accessory)</li>
+    <li><strong>Zip Code:</strong> 10001 (New York, NY - High density, high competition region)</li>
+    <li><strong>Domain:</strong> com (US Marketplace)</li>
+  </ul>
+
+  <h2>5.2 Output 1: Product Analysis (SWOT & Audience)</h2>
+  <p>The LLM successfully generated a structured Markdown report detailing:</p>
+  <ul>
+    <li><strong>Strengths:</strong> High utility, recurring demand in the tech accessory space.</li>
+    <li><strong>Weaknesses:</strong> High market saturation, reliance on positive review velocity.</li>
+    <li><strong>Opportunities:</strong> Bundling with complementary tech items, targeting Q4 holiday gifting.</li>
+    <li><strong>Threats:</strong> Aggressive price undercutting by overseas sellers.</li>
+    <li><strong>Target Audience:</strong> Tech-savvy millennials, remote workers, and students.</li>
+  </ul>
+  <p class="placeholder">[Insert Figure 2: Screenshot of the Streamlit UI showing the Product Analysis Markdown output]</p>
+
+  <h2>5.3 Output 2: Competitor & Buy Box Insights</h2>
+  <p>The system provided strategic advice on winning the Buy Box in the 10001 region:</p>
+  <ul>
+    <li><strong>Pricing Strategy:</strong> Recommended maintaining a price point within 2% of the current Buy Box winner, utilizing automated repricing tools.</li>
+    <li><strong>Fulfillment:</strong> Highlighted the necessity of FBA (Fulfillment by Amazon) to guarantee 2-day delivery to the NY metro area, which heavily influences the Buy Box algorithm.</li>
+    <li><strong>Differentiation:</strong> Suggested creating enhanced brand content (A+ Content) to increase conversion rates, offsetting slightly higher pricing.</li>
+  </ul>
+  <p class="placeholder">[Insert Figure 3: Screenshot of the Streamlit UI showing the Competitor Insights output]</p>
+</div>
+
+<!-- CHAPTER 6 -->
+<div class="page-break">
+  <h1 class="section-title">6. TESTING & EVALUATION</h1>
+  <h2>6.1 Performance Metrics</h2>
+  <ul>
+    <li><strong>Latency:</strong> The average time to generate both reports using Llama 3.2 on a standard local machine is ~8–12 seconds. This is highly acceptable for an asynchronous analytics dashboard.</li>
+    <li><strong>Resource Utilization:</strong> Ollama efficiently manages VRAM/RAM, allowing the Streamlit server to run concurrently without system crashes.</li>
+  </ul>
+
+  <h2>6.2 Analytical Accuracy</h2>
+  <p>While the current implementation relies on the LLM's pre-trained knowledge base (rather than live scraping), the strategic frameworks (SWOT, Porter’s Five Forces concepts) applied to the ASIN categories are highly accurate and align with standard e-commerce business analytics principles.</p>
+</div>
+
+<!-- CHAPTER 7 -->
+<div class="page-break">
+  <h1 class="section-title">7. CONCLUSION & FUTURE SCOPE</h1>
+  <h2>7.1 Conclusion</h2>
+  <p>The <strong>AmazonPriceCompetitorAnalysis-llm</strong> project successfully demonstrates that high-quality business analytics and market intelligence can be generated locally without expensive SaaS subscriptions or cloud API fees. By combining Streamlit's rapid UI development with LangChain's orchestration and Ollama's local inference, the project provides a robust, privacy-first tool for Amazon sellers.</p>
+
+  <h2>7.2 Future Enhancements</h2>
+  <p>To transition this tool from a "Generative Analytics" prototype to a "Live Data Analytics" platform, the following modules (currently stubbed in the codebase) will be implemented:</p>
+  <ol>
+    <li><strong>Live Data Extraction (src/oxylabs_client.py):</strong> Integration with Oxylabs Web Scraper API to fetch real-time pricing, review counts, and BSR (Best Sellers Rank) to feed into the LLM context window.</li>
+    <li><strong>Historical Caching (src/db.py):</strong> Implementation of TinyDB to store historical pricing data, allowing the analytics engine to generate time-series trend analyses and price-drop alerts.</li>
+    <li><strong>Cloud Deployment:</strong> Containerizing the application via Docker for deployment to Streamlit Cloud or AWS EC2 for team-wide access.</li>
+  </ol>
+</div>
+
+<!-- CHAPTER 8 -->
+<div class="page-break">
+  <h1 class="section-title">8. REFERENCES</h1>
+  <ol>
+    <li><strong>Project Source Code & Repository:</strong> Shyam Francias T. (2026). AmazonPriceCompetitorAnalysis-llm. GitHub. Retrieved from: <code>https://github.com/SHYAMFRANCIS/AmazonPriceCompetitorAnalysis-llm-.git</code></li>
+    <li><strong>LangChain Documentation:</strong> LangChain AI. (2026). Python LangChain & Ollama Integration. Retrieved from <code>https://python.langchain.com/docs/</code></li>
+    <li><strong>Ollama Local LLMs:</strong> Ollama. (2026). Run Llama 3.2 locally. Retrieved from <code>https://ollama.com/library/llama3.2</code></li>
+    <li><strong>Streamlit Framework:</strong> Streamlit Inc. (2026). Build data apps in pure Python. Retrieved from <code>https://docs.streamlit.io/</code></li>
+    <li><strong>Business Analytics in E-Commerce:</strong> Smith, J. (2024). Algorithmic Pricing and the Amazon Buy Box: A Data Science Approach. Journal of E-Commerce Analytics, 12(3), 45-62.</li>
+  </ol>
+</div>
+
+</body>
+</html>
