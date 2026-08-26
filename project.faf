@@ -1,0 +1,69 @@
+faf_version: "3.0"
+project:
+  name: AmazonPriceCompetitorAnalysis-llm
+  goal: "Streamlit app — ASIN + zip + marketplace domain → local Ollama LLM returns product analysis + competitor Buy Box insights for Amazon sellers"
+  main_language: Python
+  type: app
+stack:
+  frontend: Streamlit
+  css_framework: slotignored
+  ui_library: Streamlit
+  state_management: Streamlit session
+  backend: Python
+  api_type: LLM chain (LangChain)
+  runtime: Python 3.13
+  database: TinyDB (stub, planned)
+  connection: ChatOllama HTTP
+  hosting: local (Streamlit localhost:8501)
+  build: uv
+  cicd: slotignored
+  monorepo_tool: slotignored
+  package_manager: uv
+  workspaces: slotignored
+  admin: slotignored
+  cache: slotignored
+  search: slotignored
+  storage: TinyDB JSON (planned)
+human_context:
+  who: "Amazon sellers / competitor analysts"
+  what: "Streamlit competitor analysis — ASIN + zip + domain → LLM insights"
+  why: "fast local privacy-preserving pricing & Buy Box intelligence without paid APIs"
+  where: "local — Streamlit :8501 + Ollama :11434; deployable to Streamlit Cloud"
+  when: "active dev, Python 3.13, production-usable locally"
+  how: "Python 3.13 + Streamlit + LangChain + ChatOllama + python-dotenv + uv"
+monorepo:
+  packages_count: slotignored
+  build_orchestrator: slotignored
+  versioning_strategy: slotignored
+  shared_configs: slotignored
+  remote_cache: slotignored
+tech_stack:
+  - Python 3.13
+  - Streamlit >=1.52.2
+  - langchain >=1.2.0
+  - langchain-ollama >=1.1.0
+  - langchain-openai >=1.1.6
+  - openai >=2.14.0
+  - tinydb >=4.8.2
+  - python-dotenv >=1.2.1
+  - uv
+key_files:
+  - pyproject.toml
+  - .python-version
+  - main.py
+  - src/LLM.py
+  - src/services.py
+  - src/db.py
+  - src/oxylabs_client.py
+  - README.md
+  - AGENTS.md
+  - QWEN.md
+commands:
+  install: uv sync
+  add_dep: uv add <package>
+  run: streamlit run main.py
+  ollama_serve: ollama serve
+  ollama_pull: ollama pull llama3.2
+  test: none
+  lint: none
+  typecheck: none
